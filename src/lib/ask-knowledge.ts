@@ -34,7 +34,7 @@ function knowledge() {
     `Email: ${profile.email}`,
     ...(profile.phone ? [`Phone: ${profile.phone}`] : []),
     `Website: ${siteUrl}`,
-    `Currently building: ${profile.currentlyBuilding}`,
+    `Currently building: ${short(profile.currentlyBuilding)}`,
     `Intro:`,
     long(profile.intro, "  "),
     "",

@@ -12,6 +12,7 @@ import {
   SiGit,
   SiGithubactions,
   SiGo,
+  SiGodotengine,
   SiJavascript,
   SiJest,
   SiLaravel,
@@ -43,6 +44,7 @@ import {
   LuBrainCircuit,
   LuCodeXml,
   LuDatabase,
+  LuGamepad2,
   LuGraduationCap,
   LuLayoutDashboard,
   LuLock,
@@ -96,6 +98,7 @@ export const icons = {
   claudecode: { Icon: LuSquareTerminal, label: "Claude Code", color: "currentColor" },
   turborepo: { Icon: SiTurborepo, label: "Turborepo", color: "#FF1E56" },
   jest: { Icon: SiJest, label: "Jest", color: "#C21325" },
+  godot: { Icon: SiGodotengine, label: "Godot", color: "#478CBF" },
 
   // Mạng xã hội
   github: { Icon: FaGithub, label: "GitHub", color: "currentColor" },
@@ -114,6 +117,7 @@ export const icons = {
   smartphone: { Icon: LuSmartphone, label: "Mobile", color: "currentColor" },
   graduation: { Icon: LuGraduationCap, label: "Education", color: "currentColor" },
   map: { Icon: LuMap, label: "Map", color: "currentColor" },
+  gamepad: { Icon: LuGamepad2, label: "Game", color: "currentColor" },
   wallet: { Icon: LuWallet, label: "Finance", color: "currentColor" },
   book: { Icon: LuBookOpen, label: "Learning", color: "currentColor" },
   lock: { Icon: LuLock, label: "Auth", color: "currentColor" },

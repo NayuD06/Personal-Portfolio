@@ -24,7 +24,7 @@ export type Service = {
   description: Text;
 };
 
-export type ProjectCategory = "AI" | "Full-stack" | "Backend" | "DevOps";
+export type ProjectCategory = "AI" | "Full-stack" | "Backend" | "DevOps" | "Game";
 
 export type Project = {
   title: string;
@@ -142,7 +142,7 @@ export const profile = {
   } as Text,
 
   /** Đang làm gì: hiện trên thẻ nhỏ cạnh ảnh đại diện */
-  currentlyBuilding: "TaskFlow",
+  currentlyBuilding: { en: "Aetherion (game)", vi: "Game Aetherion" } as Text,
 
   /**
    * Ảnh đại diện (vuông), đặt trong public. Để trống "" sẽ hiện chữ viết tắt.
@@ -428,10 +428,10 @@ export const profile = {
       link: { href: "https://www.nexora-travel.agency/", label: { en: "Visit nexora-travel.agency", vi: "Xem nexora-travel.agency" } },
     },
     { year: 2026, date: { en: "Oct 2026", vi: "10/2026" }, kind: "project", project: "studymind-ai" },
-    { year: 2026, date: { en: "Oct 2026", vi: "10/2026" }, kind: "project", project: "digital-map-pathfinding" },
     { year: 2026, date: { en: "Oct 2026", vi: "10/2026" }, kind: "project", project: "online-elearning" },
     { year: 2026, date: { en: "Nov 2026", vi: "11/2026" }, kind: "project", project: "eduforge-ai" },
     { year: 2026, date: { en: "Nov 2026", vi: "11/2026" }, kind: "project", project: "taskflow" },
+    { year: 2026, date: { en: "Nov 2026", vi: "11/2026" }, kind: "project", project: "aetherion" },
     {
       year: 2026,
       date: { en: "Nov 2026", vi: "11/2026" },
@@ -780,89 +780,93 @@ export const profile = {
       ],
     },
     {
-      title: "Online E-Learning",
-      slug: "online-elearning",
+      title: "Aetherion",
+      slug: "aetherion",
       year: "2026",
       description: {
-        en: "E-learning platform with courses, sections and lessons, quizzes with attempts, enrollments and orders, reviews, completion certificates and an admin dashboard.",
-        vi: "Nền tảng học trực tuyến với khóa học, chương, bài học, bài kiểm tra, ghi danh và đơn hàng, đánh giá, chứng chỉ hoàn thành và trang quản trị.",
+        en: "Top-down 2D pixel action RPG made in Godot 4: pick one of 4 weapons, fight with MOBA-style mouse controls and Q W E R skills, craft and trade across 3 villages, then clear a 5-floor dungeon and its boss.",
+        vi: "Game nhập vai hành động 2D pixel góc nhìn từ trên xuống, làm bằng Godot 4: chọn 1 trong 4 vũ khí, đánh quái bằng chuột kiểu MOBA và kỹ năng Q W E R, chế tạo, mua bán ở 3 ngôi làng rồi vượt hầm ngục 5 tầng và hạ Boss.",
       },
-      tags: ["PHP", "Laravel", "MVC", "SQL"],
-      categories: ["Full-stack"],
+      tags: ["Godot", "GDScript", "Pixel art", "Action RPG"],
+      categories: ["Game"],
       featured: true,
-      coverIcon: "book",
-      coverColors: ["#1e40af", "#38bdf8"],
-      image: "/projects/elearning.jpg",
-      githubUrl: "https://github.com/NayuD06/online_elearning",
+      coverIcon: "gamepad",
+      coverColors: ["#0c4a6e", "#2563eb"],
+      image: "/projects/aetherion.png",
+      githubUrl: "https://github.com/NayuD06/Game-AETHERION",
+      context: { en: "In progress: playable demo", vi: "Đang làm: đã có bản chơi thử" },
       problem: {
-        en: "Students need one place to find courses, learn at their own pace and track progress, while teachers need to publish and manage their own content without touching code.",
-        vi: "Sinh viên cần một nơi để tìm khóa học, tự học theo tiến độ của mình và theo dõi quá trình, còn giảng viên cần tự đăng và quản lý nội dung mà không phải đụng tới code.",
+        en: "Aetherion (the playable demo is titled Fantasy: The Awakening) is an action RPG about a warrior who wakes up in a world overrun by ancient forces. Starting with nothing in the Village of Beginnings, you fight, forage, craft and level up, defeat Gorrak, the boss guarding the cave, then go down the 5-floor Ancient Dungeon to face Malakar, the Undying Bone King.",
+        vi: "Aetherion (bản chơi thử mang tên Fantasy: The Awakening) là game nhập vai hành động về một chiến binh thức tỉnh giữa thế giới bị các thế lực cổ đại xâm chiếm. Bắt đầu tay trắng ở Làng Khởi Nguyên, bạn đánh quái, hái lượm, chế tạo đồ, lên cấp, hạ Boss Gorrak canh cửa hang rồi xuống Hầm Ngục Cổ 5 tầng để đối đầu Malakar, Vua Xương Bất Tử.",
       },
       approach: [
         {
-          en: "A Laravel 13 MVC app with Eloquent on MySQL and Blade views styled with Tailwind CSS and Alpine.js, built with Vite.",
-          vi: "Ứng dụng Laravel 13 theo mô hình MVC, Eloquent trên MySQL, giao diện Blade với Tailwind CSS và Alpine.js, build bằng Vite.",
+          en: "Built in Godot 4.7 with about 11,000 lines of GDScript. The world and the 5 dungeon floors are drawn as text maps, so editing a level means changing characters in a script, and an autoload holds the shared signals, key bindings and the saved character.",
+          vi: "Làm bằng Godot 4.7 với khoảng 11.000 dòng GDScript. Thế giới và 5 tầng hầm ngục được vẽ bằng bản đồ chữ, sửa màn chơi chỉ cần đổi ký tự trong script, một autoload giữ tín hiệu dùng chung, phím điều khiển và nhân vật đã lưu.",
         },
         {
-          en: "Three roles (admin, teacher, student) enforced with middleware and policies, so teachers can only edit their own courses.",
-          vi: "Ba vai trò admin, giảng viên, học viên được kiểm soát bằng middleware và policy, giảng viên chỉ sửa được khóa học của mình.",
+          en: "MOBA-style mouse controls: right-click to move with AStarGrid2D pathfinding around trees, houses and walls, right-click an enemy to lock on and auto-attack, and hold Q W E R to preview a skill's range before releasing it toward the cursor.",
+          vi: "Điều khiển chuột kiểu MOBA: chuột phải để đi, AStarGrid2D tự tìm đường vòng qua cây, nhà, tường, chuột phải vào quái để khóa mục tiêu và tự đánh, giữ Q W E R để xem tầm chiêu rồi thả ra tung về phía con trỏ.",
         },
         {
-          en: "Course descriptions and lessons are written in CKEditor 5 and sanitized before display to prevent XSS.",
-          vi: "Mô tả khóa học và bài học soạn bằng CKEditor 5, được lọc trước khi hiển thị để chống XSS.",
+          en: "Data-driven systems: weapons, 16 skills, items, gear with 5 tiers and 5 rarities, chests, shops and crafting recipes each live in their own script, so balancing is just editing numbers. Enemies scale with their level, spears break armor, and Malakar fights in 3 phases.",
+          vi: "Hệ thống tách theo dữ liệu: vũ khí, 16 kỹ năng, vật phẩm, trang bị 5 bậc 5 độ hiếm, rương, cửa hàng và công thức chế tạo mỗi thứ một file, cân bằng game chỉ cần sửa số. Quái mạnh dần theo cấp, thương phá được giáp, Boss Malakar đánh theo 3 giai đoạn.",
         },
         {
-          en: "Paid courses go through VNPay or MoMo sandbox checkout and then enroll the student automatically. Google sign-in uses Socialite, and the app is deployed on Render.",
-          vi: "Khóa học trả phí thanh toán qua VNPay hoặc MoMo (môi trường thử) rồi tự ghi danh. Đăng nhập Google dùng Socialite, ứng dụng được triển khai lên Render.",
+          en: "Game feel: hit-stop, screen shake, white flashes and knockback on every hit, a round minimap cut out with a shader, and a self-playing demo mode that records each scene straight from the engine with Godot's movie writer for the trailer.",
+          vi: "Cảm giác đánh: khựng hình, rung màn hình, quái nháy trắng và bị đẩy lùi mỗi đòn trúng, bản đồ nhỏ hình tròn cắt bằng shader, và chế độ demo tự chơi quay từng cảnh thẳng từ game bằng movie writer của Godot để ghép video giới thiệu.",
         },
       ],
       features: [
         {
-          en: "Course library with search, filters by category, level and price, and sorting",
-          vi: "Thư viện khóa học: tìm kiếm, lọc theo danh mục, trình độ, học phí và sắp xếp",
+          en: "Character creator with 4 weapon classes (Swordsman, Spearman, Archer, Mage) and 6 appearance options",
+          vi: "Tạo nhân vật với 4 lớp vũ khí (Kiếm Sĩ, Thương Thủ, Xạ Thủ, Pháp Sư) và 6 lựa chọn ngoại hình",
         },
         {
-          en: "Video lessons, lesson files, completion tracking and a progress bar per course",
-          vi: "Bài giảng video, tài liệu bài học, đánh dấu hoàn thành và thanh tiến độ từng khóa",
-        },
-        { en: "Student dashboard with stats and a continue-learning list", vi: "Góc học tập có thống kê và danh sách học tiếp" },
-        {
-          en: "Reviews, favorites, lesson Q&A with email replies and PDF certificates",
-          vi: "Đánh giá, khóa học yêu thích, hỏi đáp bài học có email báo trả lời và chứng chỉ PDF",
+          en: "Levels 1 to 30, with Q W E R skills unlocking at levels 5, 10, 15 and 20",
+          vi: "Lên cấp từ 1 tới 30, mở kỹ năng Q W E R ở cấp 5, 10, 15 và 20",
         },
         {
-          en: "Admin dashboard with Chart.js charts and course, user, category and announcement management",
-          vi: "Trang quản trị có biểu đồ Chart.js, quản lý khóa học, người dùng, danh mục và thông báo",
+          en: "3 villages, 3 forests and an arena, with harvesting, wildlife and villagers who talk and run shops",
+          vi: "3 ngôi làng, 3 khu rừng và đấu trường, có hái lượm, thú rừng và dân làng biết trò chuyện, mở cửa hàng",
         },
         {
-          en: "Responsive on phones, Vietnamese interface and custom error pages",
-          vi: "Chạy tốt trên điện thoại, giao diện tiếng Việt và trang lỗi riêng",
+          en: "Crafting at 4 stations: potions, cooking, tools and armor",
+          vi: "Chế tạo ở 4 trạm: luyện thuốc, nấu ăn, làm công cụ và giáp",
+        },
+        {
+          en: "Gear that wears down and gets repaired at the blacksmith, plus loot chests in 4 grades",
+          vi: "Trang bị có độ bền, mang tới thợ rèn để sửa, cùng rương báu 4 loại",
+        },
+        {
+          en: "5-floor dungeon with spike traps, poison swamps, a dark maze, lava rivers and the boss Malakar",
+          vi: "Hầm ngục 5 tầng: bẫy gai, đầm độc, mê cung tối, sông dung nham và Boss Malakar",
         },
       ],
       gallery: [
         {
-          src: "/projects/online-elearning/library.jpg",
-          caption: { en: "Course library with filters", vi: "Thư viện khóa học có bộ lọc" },
+          src: "/projects/aetherion/creator.jpg",
+          caption: { en: "Character creator", vi: "Màn hình tạo nhân vật" },
         },
         {
-          src: "/projects/online-elearning/course.jpg",
-          caption: { en: "Course detail page", vi: "Trang chi tiết khóa học" },
+          src: "/projects/aetherion/combat.jpg",
+          caption: { en: "Swordstorm, the sword ultimate, in the Wild Forest", vi: "Tuyệt chiêu Swordstorm của Kiếm Sĩ ở Rừng Hoang" },
         },
         {
-          src: "/projects/online-elearning/lesson.jpg",
-          caption: { en: "Lesson view with progress", vi: "Trang học bài kèm tiến độ" },
+          src: "/projects/aetherion/village-shop.jpg",
+          caption: { en: "Blacksmith shop, equipment and bag", vi: "Cửa hàng thợ rèn, bảng trang bị và túi đồ" },
         },
         {
-          src: "/projects/online-elearning/dashboard.jpg",
-          caption: { en: "Student dashboard", vi: "Góc học tập của học viên" },
+          src: "/projects/aetherion/lava-floor.jpg",
+          caption: { en: "Dungeon floor 4, the Lava Forge", vi: "Hầm ngục tầng 4, Lò Rèn Dung Nham" },
         },
         {
-          src: "/projects/online-elearning/admin.jpg",
-          caption: { en: "Admin dashboard", vi: "Bảng điều khiển quản trị" },
+          src: "/projects/aetherion/boss.jpg",
+          caption: { en: "Boss fight with Malakar", vi: "Đánh Boss Malakar ở Điện Thờ Bóng Đêm" },
         },
         {
-          src: "/projects/online-elearning/editor.jpg",
-          caption: { en: "Editing a course in CKEditor", vi: "Soạn khóa học bằng CKEditor" },
+          src: "/projects/aetherion/world-map.png",
+          caption: { en: "World map: 3 villages and 3 forests", vi: "Bản đồ thế giới: 3 làng, 3 khu rừng" },
         },
       ],
     },
@@ -984,45 +988,89 @@ export const profile = {
       ],
     },
     {
-      title: "Digital Map Pathfinding",
-      slug: "digital-map-pathfinding",
+      title: "Online E-Learning",
+      slug: "online-elearning",
       year: "2026",
       description: {
-        en: "Compares Dijkstra and A* shortest-path search on a real district map from OpenStreetMap, with routes drawn on an interactive Leaflet map.",
-        vi: "So sánh thuật toán tìm đường Dijkstra và A* trên bản đồ thật của một quận lấy từ OpenStreetMap, vẽ tuyến đường trên bản đồ Leaflet.",
+        en: "E-learning platform with courses, sections and lessons, quizzes with attempts, enrollments and orders, reviews, completion certificates and an admin dashboard.",
+        vi: "Nền tảng học trực tuyến với khóa học, chương, bài học, bài kiểm tra, ghi danh và đơn hàng, đánh giá, chứng chỉ hoàn thành và trang quản trị.",
       },
-      tags: ["Python", "FastAPI", "NetworkX", "React", "Leaflet"],
+      tags: ["PHP", "Laravel", "MVC", "SQL"],
       categories: ["Full-stack"],
-      coverIcon: "map",
-      coverColors: ["#0c4a6e", "#0284c7"],
-      githubUrl: "https://github.com/NayuD06/digital-map-pathfinding",
-      context: { en: "Team project, 5 members", vi: "Đồ án nhóm 5 người" },
+      coverIcon: "book",
+      coverColors: ["#1e40af", "#38bdf8"],
+      image: "/projects/elearning.jpg",
+      githubUrl: "https://github.com/NayuD06/online_elearning",
       problem: {
-        en: "A course project on digital maps: how a real road network becomes a graph, and how much less work A* does than Dijkstra on real streets.",
-        vi: "Đồ án môn học về bản đồ số: mạng lưới đường thật được mô hình hóa thành đồ thị như thế nào, và A* phải duyệt ít hơn Dijkstra bao nhiêu trên đường phố thật.",
+        en: "Students need one place to find courses, learn at their own pace and track progress, while teachers need to publish and manage their own content without touching code.",
+        vi: "Sinh viên cần một nơi để tìm khóa học, tự học theo tiến độ của mình và theo dõi quá trình, còn giảng viên cần tự đăng và quản lý nội dung mà không phải đụng tới code.",
       },
       approach: [
         {
-          en: "OSMnx downloads the road network of District 1, Ho Chi Minh City from OpenStreetMap into a directed, weighted NetworkX graph.",
-          vi: "OSMnx tải mạng lưới đường Quận 1, TP.HCM từ OpenStreetMap thành đồ thị có hướng, có trọng số bằng NetworkX.",
+          en: "A Laravel 13 MVC app with Eloquent on MySQL and Blade views styled with Tailwind CSS and Alpine.js, built with Vite.",
+          vi: "Ứng dụng Laravel 13 theo mô hình MVC, Eloquent trên MySQL, giao diện Blade với Tailwind CSS và Alpine.js, build bằng Vite.",
         },
         {
-          en: "Dijkstra and A* (with a Haversine heuristic) are written by hand with heapq so the visited nodes can be counted, and pytest checks that both return the same route.",
-          vi: "Dijkstra và A* (heuristic Haversine) được tự cài đặt bằng heapq để đếm được số nút đã duyệt, pytest kiểm tra hai thuật toán cho cùng một tuyến đường.",
+          en: "Three roles (admin, teacher, student) enforced with middleware and policies, so teachers can only edit their own courses.",
+          vi: "Ba vai trò admin, giảng viên, học viên được kiểm soát bằng middleware và policy, giảng viên chỉ sửa được khóa học của mình.",
         },
         {
-          en: "A FastAPI backend returns graph info and routes, and a React, Vite and Leaflet frontend shows them on the map.",
-          vi: "Backend FastAPI trả thông tin đồ thị và tuyến đường, frontend React, Vite và Leaflet hiển thị lên bản đồ.",
+          en: "Course descriptions and lessons are written in CKEditor 5 and sanitized before display to prevent XSS.",
+          vi: "Mô tả khóa học và bài học soạn bằng CKEditor 5, được lọc trước khi hiển thị để chống XSS.",
+        },
+        {
+          en: "Paid courses go through VNPay or MoMo sandbox checkout and then enroll the student automatically. Google sign-in uses Socialite, and the app is deployed on Render.",
+          vi: "Khóa học trả phí thanh toán qua VNPay hoặc MoMo (môi trường thử) rồi tự ghi danh. Đăng nhập Google dùng Socialite, ứng dụng được triển khai lên Render.",
         },
       ],
       features: [
-        { en: "Pick start and end points on the map", vi: "Chọn điểm đi và điểm đến trên bản đồ" },
         {
-          en: "Route plus the nodes each algorithm visited",
-          vi: "Tuyến đường và các nút mà mỗi thuật toán đã duyệt",
+          en: "Course library with search, filters by category, level and price, and sorting",
+          vi: "Thư viện khóa học: tìm kiếm, lọc theo danh mục, trình độ, học phí và sắp xếp",
         },
-        { en: "Distance, run time and visited node count", vi: "Độ dài, thời gian chạy và số nút đã duyệt" },
-        { en: "Chart comparing Dijkstra and A*", vi: "Biểu đồ so sánh Dijkstra và A*" },
+        {
+          en: "Video lessons, lesson files, completion tracking and a progress bar per course",
+          vi: "Bài giảng video, tài liệu bài học, đánh dấu hoàn thành và thanh tiến độ từng khóa",
+        },
+        { en: "Student dashboard with stats and a continue-learning list", vi: "Góc học tập có thống kê và danh sách học tiếp" },
+        {
+          en: "Reviews, favorites, lesson Q&A with email replies and PDF certificates",
+          vi: "Đánh giá, khóa học yêu thích, hỏi đáp bài học có email báo trả lời và chứng chỉ PDF",
+        },
+        {
+          en: "Admin dashboard with Chart.js charts and course, user, category and announcement management",
+          vi: "Trang quản trị có biểu đồ Chart.js, quản lý khóa học, người dùng, danh mục và thông báo",
+        },
+        {
+          en: "Responsive on phones, Vietnamese interface and custom error pages",
+          vi: "Chạy tốt trên điện thoại, giao diện tiếng Việt và trang lỗi riêng",
+        },
+      ],
+      gallery: [
+        {
+          src: "/projects/online-elearning/library.jpg",
+          caption: { en: "Course library with filters", vi: "Thư viện khóa học có bộ lọc" },
+        },
+        {
+          src: "/projects/online-elearning/course.jpg",
+          caption: { en: "Course detail page", vi: "Trang chi tiết khóa học" },
+        },
+        {
+          src: "/projects/online-elearning/lesson.jpg",
+          caption: { en: "Lesson view with progress", vi: "Trang học bài kèm tiến độ" },
+        },
+        {
+          src: "/projects/online-elearning/dashboard.jpg",
+          caption: { en: "Student dashboard", vi: "Góc học tập của học viên" },
+        },
+        {
+          src: "/projects/online-elearning/admin.jpg",
+          caption: { en: "Admin dashboard", vi: "Bảng điều khiển quản trị" },
+        },
+        {
+          src: "/projects/online-elearning/editor.jpg",
+          caption: { en: "Editing a course in CKEditor", vi: "Soạn khóa học bằng CKEditor" },
+        },
       ],
     },
   ] satisfies Project[],

@@ -59,8 +59,8 @@ export const ui = {
   projects: {
     title: { en: "Projects", vi: "Dự án" },
     subtitle: {
-      en: "Things I've built recently, from AI-powered learning platforms to DevOps pipelines. All source code is on GitHub.",
-      vi: "Những gì mình làm gần đây, từ nền tảng học tập có AI tới pipeline DevOps. Toàn bộ mã nguồn có trên GitHub.",
+      en: "Things I've built recently, from AI-powered learning platforms and DevOps pipelines to a 2D action RPG. All source code is on GitHub.",
+      vi: "Những gì mình làm gần đây, từ nền tảng học tập có AI, pipeline DevOps tới một game nhập vai 2D. Toàn bộ mã nguồn có trên GitHub.",
     },
     all: { en: "All", vi: "Tất cả" },
     filter: { en: "Filter projects", vi: "Lọc dự án" },

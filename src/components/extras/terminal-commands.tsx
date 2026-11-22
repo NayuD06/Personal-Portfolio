@@ -725,7 +725,7 @@ export const commands: Command[] = [
         [pick({ en: "Stack", vi: "Công nghệ" }, ctx.lang), "TypeScript, React, Next.js, NestJS, Laravel"],
         [pick({ en: "Projects", vi: "Dự án" }, ctx.lang), String(profile.projects.length)],
         ...profile.stats.slice(0, 1).map((stat) => [pick(stat.label, ctx.lang), stat.value] as [string, ReactNode]),
-        [pick({ en: "Building", vi: "Đang làm" }, ctx.lang), profile.currentlyBuilding],
+        [pick({ en: "Building", vi: "Đang làm" }, ctx.lang), pick(profile.currentlyBuilding, ctx.lang)],
         ...(profile.availability ? [[pick({ en: "Status", vi: "Trạng thái" }, ctx.lang), <T key="a" v={profile.availability} />] as [string, ReactNode]] : []),
         ["Shell", "portfolio-sh 1.0"],
         [pick({ en: "Theme", vi: "Giao diện" }, ctx.lang), `${ctx.isDark ? "dark" : "light"}, ${ctx.lang}`],

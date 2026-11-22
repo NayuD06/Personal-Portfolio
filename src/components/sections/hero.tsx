@@ -184,7 +184,9 @@ export function Hero() {
               <span className="block text-[11px] text-muted">
                 <T v={ui.hero.building} />
               </span>
-              <span className="block text-sm font-bold">{profile.currentlyBuilding}</span>
+              <span className="block text-sm font-bold">
+                <T v={profile.currentlyBuilding} />
+              </span>
             </span>
           </FloatingCard>
           <FloatingCard className="-top-1 -right-2 sm:top-6 sm:-right-4" delay={1.5} drift={8}>
