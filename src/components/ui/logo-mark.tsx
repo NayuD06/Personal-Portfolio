@@ -1,4 +1,4 @@
-// Logo chữ DA: chữ D đặc, chữ A được khoét ngay bên trong (An nằm trong Duy), đặt trên nền gradient xanh.
+// Logo chữ DA: chữ D đặc, chữ A được khoét ngay bên trong (An nằm trong Duy), đặt trên nền tròn gradient xanh.
 // Hình chỉ là một đường path tô kiểu evenodd (phần chữ A tự thành lỗ), không dùng id hay mask
 // nên đặt ở nhiều chỗ trên cùng một trang vẫn hiện đúng. Biểu tượng tab (src/app/icon.svg) dùng cùng hình này.
 
@@ -8,8 +8,9 @@ export const LOGO_PATH =
 
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={`bg-brand grid shrink-0 place-items-center rounded-xl text-white ${className}`}>
-      <svg viewBox="0 0 64 64" className="size-full">
+    <span aria-hidden="true" className={`bg-brand grid shrink-0 place-items-center rounded-full text-white ${className}`}>
+      {/* khung nhìn rộng hơn hình một chút và lấy tâm chữ D làm tâm: chữ nhỏ lại khoảng 86%, cách đều mép vòng tròn */}
+      <svg viewBox="-3.5 -5 74 74" className="size-full">
         <path fill="currentColor" fillRule="evenodd" d={LOGO_PATH} />
       </svg>
     </span>
