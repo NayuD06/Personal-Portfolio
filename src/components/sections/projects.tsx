@@ -9,6 +9,7 @@ import { LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import { profile, type Project, type ProjectCategory } from "@/data/profile";
 import { ui } from "@/data/ui";
 import { pick, T } from "@/lib/i18n";
+import { techLabel } from "@/lib/icons";
 import { useLang } from "@/lib/use-lang";
 import { ProjectCover } from "../ui/project-cover";
 import { Reveal } from "../ui/reveal";
@@ -184,7 +185,7 @@ function FeaturedProject({ project, flip }: { project: Project; flip: boolean })
         <ul className="mt-2 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li key={tag} className="rounded-lg bg-chip px-3 py-1 text-xs font-medium text-chip-fg">
-              {tag}
+              {techLabel(tag)}
             </li>
           ))}
         </ul>
@@ -215,7 +216,7 @@ function ProjectCard({ project }: { project: Project }) {
         <ul className="mt-4 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li key={tag} className="rounded-lg bg-chip px-2.5 py-1 text-xs font-medium text-chip-fg">
-              {tag}
+              {techLabel(tag)}
             </li>
           ))}
         </ul>

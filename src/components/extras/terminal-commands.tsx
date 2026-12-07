@@ -7,6 +7,9 @@ import { askAssistant, MAX_QUESTION, type AskOutcome, type ChatMessage } from "@
 import { foundSecret, readSecrets, secretIds, type SecretId, isHacker, setHacker } from "@/lib/extras";
 import { pick, T, type Lang, type Text } from "@/lib/i18n";
 import { normalize } from "@/lib/normalize";
+import { getStats } from "@/lib/stats";
+import { extraTech } from "@/lib/tech";
+import { techLabel } from "@/lib/icons";
 import { RichText } from "./rich-text";
 import { SnakeGame } from "./snake";
 
@@ -470,13 +473,13 @@ export const commands: Command[] = [
               <span className={c.muted}>
                 <T v={skill.description} />
                 <br />
-                <span className={c.sky}>{skill.tools.join(", ")}</span>
+                <span className={c.sky}>{skill.tools.map(techLabel).join(", ")}</span>
               </span>
             </div>
           );
         })}
         <p className={`${c.muted} pt-1`}>
-          <T v={{ en: "Also:", vi: "Ngoài ra:" }} /> {profile.techMarquee.join(", ")}
+          <T v={{ en: "Also:", vi: "Ngoài ra:" }} /> {extraTech.map(techLabel).join(", ")}
         </p>
       </Block>
     ),
@@ -534,7 +537,7 @@ export const commands: Command[] = [
               <span className={c.blue}>
                 <T v={ui.project.stack} />:
               </span>{" "}
-              {project.tags.join(", ")}
+              {project.tags.map(techLabel).join(", ")}
             </p>
             <p className="flex flex-wrap gap-x-5 gap-y-1">
               <Run ctx={ctx} command={`open ${project.slug}`}>
@@ -724,7 +727,7 @@ export const commands: Command[] = [
         ],
         [pick({ en: "Stack", vi: "Công nghệ" }, ctx.lang), "TypeScript, React, Next.js, NestJS, Laravel"],
         [pick({ en: "Projects", vi: "Dự án" }, ctx.lang), String(profile.projects.length)],
-        ...profile.stats.slice(0, 1).map((stat) => [pick(stat.label, ctx.lang), stat.value] as [string, ReactNode]),
+        ...getStats().slice(0, 1).map((stat) => [pick(stat.label, ctx.lang), stat.value] as [string, ReactNode]),
         [pick({ en: "Building", vi: "Đang làm" }, ctx.lang), pick(profile.currentlyBuilding, ctx.lang)],
         ...(profile.availability ? [[pick({ en: "Status", vi: "Trạng thái" }, ctx.lang), <T key="a" v={profile.availability} />] as [string, ReactNode]] : []),
         ["Shell", "portfolio-sh 1.0"],

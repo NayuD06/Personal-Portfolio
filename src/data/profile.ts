@@ -3,10 +3,11 @@
 //  Chữ cần dịch viết dạng { en: "tiếng Anh", vi: "tiếng Việt" }.
 //  Chữ trên nút, tiêu đề mục... nằm ở src/data/ui.ts
 //  Tên icon (icon: "...") lấy từ danh sách trong src/lib/icons.tsx
+//  Tên công nghệ (tools, tags, otherTech) lấy từ danh sách `tech` trong src/lib/icons.tsx
 // =============================================================
 
 import type { Text } from "@/lib/i18n";
-import type { IconName } from "@/lib/icons";
+import type { IconName, TechName } from "@/lib/icons";
 
 export type Social = { label: string; href: string; icon: IconName };
 
@@ -15,7 +16,7 @@ export type Skill = {
   icon: IconName;
   description: Text;
   /** Logo nhỏ hiện ở cuối thẻ */
-  tools: IconName[];
+  tools: TechName[];
 };
 
 export type Service = {
@@ -32,7 +33,8 @@ export type Project = {
   slug: string;
   year: string;
   description: Text;
-  tags: string[];
+  /** Công nghệ chính của dự án (tên lấy từ danh sách công nghệ trong src/lib/icons.tsx) */
+  tags: TechName[];
   categories: ProjectCategory[];
   /** Dự án nổi bật: hiện to, ảnh bên cạnh chữ */
   featured?: boolean;
@@ -146,11 +148,11 @@ export const profile = {
 
   /**
    * Ảnh đại diện (vuông), đặt trong public. Để trống "" sẽ hiện chữ viết tắt.
-   * Thay ảnh thì đặt tên file mới (vd. avatar-v3.jpg): Next.js và Vercel giữ bản ảnh đã thu nhỏ theo tên file, trùng tên sẽ còn hiện ảnh cũ.
+   * Thay ảnh thì đặt tên file mới (vd. avatar-v4.jpg): Next.js và Vercel giữ bản ảnh đã thu nhỏ theo tên file, trùng tên sẽ còn hiện ảnh cũ.
    */
-  avatar: "/avatar-v2.jpg",
+  avatar: "/avatar-v3.jpg",
   /** Ảnh dọc ở phần About (tỉ lệ 4:5). Để trống "" sẽ dùng khung code thay ảnh. */
-  aboutPhoto: "/about-v2.jpg",
+  aboutPhoto: "/about-v3.jpg",
   /**
    * File CV cho nút "Tải CV" (đầu trang và mục Về mình), mỗi ngôn ngữ một file trong public/cv/.
    * Hai file hiện có được xuất từ trang /cv (dựng tự động từ nội dung file này).
@@ -444,17 +446,15 @@ export const profile = {
     },
   ] satisfies JourneyItem[],
 
-  stats: [
-    {
-      value: "35+",
-      label: { en: "GitHub repositories", vi: "Repo trên GitHub" },
-    },
-    {
-      value: "20+",
-      label: { en: "Technologies used", vi: "Công nghệ đã dùng" },
-    },
-    { value: "6", label: { en: "Featured projects", vi: "Dự án tiêu biểu" } },
-  ] satisfies { value: string; label: Text }[],
+  /**
+   * Hàng 3 số ở mục Giới thiệu. Chỉ ghi nhãn, còn số được tính tự động (src/lib/stats.ts):
+   * repo lấy từ GitHub, công nghệ đếm từ dải logo (src/lib/tech.ts), dự án đếm từ projects.
+   */
+  stats: {
+    repos: { en: "GitHub repositories", vi: "Repo trên GitHub" },
+    tech: { en: "Technologies used", vi: "Công nghệ đã dùng" },
+    projects: { en: "Featured projects", vi: "Dự án tiêu biểu" },
+  } satisfies Record<string, Text>,
 
   // Discord: link mẫu, cần thay. Cách lấy: bật Developer Mode (Cài đặt người dùng > Nâng cao),
   // bấm chuột phải vào tên mình > Sao chép ID người dùng, rồi ghi "https://discord.com/users/<ID vừa chép>".
@@ -551,41 +551,21 @@ export const profile = {
     },
   ] satisfies Skill[],
 
-  /** Logo chạy ngang bên dưới phần kỹ năng */
-  techMarquee: [
-    "typescript",
-    "javascript",
-    "react",
-    "nextjs",
-    "tailwind",
-    "vite",
-    "nodejs",
-    "express",
-    "nestjs",
-    "php",
-    "laravel",
-    "postgresql",
-    "mysql",
-    "mongodb",
-    "redis",
-    "prisma",
-    "docker",
-    "githubactions",
-    "prometheus",
-    "socketio",
-    "expo",
-    "flutter",
-    "go",
-    "dotnet",
-    "java",
-    "cplusplus",
+  /**
+   * Công nghệ khác đã dùng hoặc đã học nhưng không nằm trong thẻ kỹ năng hay dự án nào ở trên.
+   * Dải logo chạy ngang = logo ở thẻ kỹ năng + công nghệ của các dự án + danh sách này
+   * (tự gộp và bỏ trùng, xem src/lib/tech.ts), nên thêm dự án mới là logo tự hiện thêm.
+   */
+  otherTech: [
+    "python", // dịch vụ AI của StudyMind (FastAPI), bài tập ở trường
+    "java", // học kỳ hè 2026 ở UTH
+    "cplusplus", // Kỹ thuật lập trình ở UTH
+    "dotnet", // bài tập C#
+    "go", // học kỳ 3 VTC Academy
+    "jest", // test API của SpendWise
     "git",
     "postman",
-    "vercel",
-    "ollama",
-    "turborepo",
-    "jest",
-  ] satisfies IconName[],
+  ] satisfies TechName[],
 
   services: [
     {
@@ -647,7 +627,7 @@ export const profile = {
         en: "Project and task manager with Kanban, list and calendar views, drag and drop, tags and filters, reminders, a stats dashboard and Vietnamese/English.",
         vi: "Ứng dụng quản lý dự án và công việc: Kanban, danh sách và lịch, kéo thả, nhãn và bộ lọc, nhắc hạn, trang thống kê và song ngữ Việt/Anh.",
       },
-      tags: ["React", "Vite", "Express", "MongoDB", "TanStack Query", "dnd-kit"],
+      tags: ["react", "vite", "tailwind", "express", "mongodb", "tanstack"],
       categories: ["Full-stack"],
       featured: true,
       coverIcon: "layout",
@@ -727,14 +707,7 @@ export const profile = {
         en: "Personal finance tracker with JWT auth, category reports and Excel support, Jest and Supertest coverage, Prometheus metrics with alert rules and a GitHub Actions release pipeline.",
         vi: "Ứng dụng quản lý thu chi cá nhân có xác thực JWT, báo cáo theo danh mục, hỗ trợ Excel, test bằng Jest và Supertest, đo lường bằng Prometheus kèm cảnh báo và pipeline phát hành GitHub Actions.",
       },
-      tags: [
-        "React",
-        "Express",
-        "MongoDB",
-        "Docker",
-        "Prometheus",
-        "GitHub Actions",
-      ],
+      tags: ["react", "express", "mongodb", "docker", "prometheus", "githubactions"],
       categories: ["Full-stack", "DevOps"],
       featured: true,
       coverIcon: "wallet",
@@ -787,7 +760,7 @@ export const profile = {
         en: "Top-down 2D pixel action RPG made in Godot 4: pick one of 4 weapons, fight with MOBA-style mouse controls and Q W E R skills, craft and trade across 3 villages, then clear a 5-floor dungeon and its boss.",
         vi: "Game nhập vai hành động 2D pixel góc nhìn từ trên xuống, làm bằng Godot 4: chọn 1 trong 4 vũ khí, đánh quái bằng chuột kiểu MOBA và kỹ năng Q W E R, chế tạo, mua bán ở 3 ngôi làng rồi vượt hầm ngục 5 tầng và hạ Boss.",
       },
-      tags: ["Godot", "GDScript", "Pixel art", "Action RPG"],
+      tags: ["godot", "gdscript"],
       categories: ["Game"],
       featured: true,
       coverIcon: "gamepad",
@@ -878,7 +851,7 @@ export const profile = {
         en: "Study material sharing platform with semantic search and AI Q&A over PDFs, an in-browser PDF reader, ratings, a moderation dashboard and 55 automated API tests running in CI.",
         vi: "Nền tảng chia sẻ tài liệu học tập có tìm kiếm ngữ nghĩa và hỏi đáp AI trên PDF, đọc PDF ngay trên web, chấm điểm, trang kiểm duyệt và 55 test API tự động chạy trên CI.",
       },
-      tags: ["React", "Express", "Prisma", "MySQL", "FastAPI", "Qdrant"],
+      tags: ["react", "express", "prisma", "mysql", "fastapi", "qdrant"],
       categories: ["AI", "Full-stack", "DevOps"],
       coverIcon: "brain",
       coverColors: ["#0369a1", "#2563eb"],
@@ -938,7 +911,7 @@ export const profile = {
         en: "Course and online exam platform: question banks with 8 question types, randomized timed exams with auto-grading, live timer sync and AI question generation from PDFs.",
         vi: "Nền tảng khóa học và thi trực tuyến: ngân hàng câu hỏi 8 dạng, đề ngẫu nhiên có giới hạn thời gian, chấm tự động, đồng bộ đồng hồ trực tiếp và dùng AI tạo câu hỏi từ PDF.",
       },
-      tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Claude API"],
+      tags: ["nestjs", "nextjs", "postgresql", "prisma", "redis", "anthropic"],
       categories: ["AI", "Full-stack"],
       coverIcon: "graduation",
       coverColors: ["#1d4ed8", "#0ea5e9"],
@@ -995,7 +968,7 @@ export const profile = {
         en: "E-learning platform with courses, sections and lessons, quizzes with attempts, enrollments and orders, reviews, completion certificates and an admin dashboard.",
         vi: "Nền tảng học trực tuyến với khóa học, chương, bài học, bài kiểm tra, ghi danh và đơn hàng, đánh giá, chứng chỉ hoàn thành và trang quản trị.",
       },
-      tags: ["PHP", "Laravel", "MVC", "SQL"],
+      tags: ["php", "laravel", "mysql", "tailwind", "vite"],
       categories: ["Full-stack"],
       coverIcon: "book",
       coverColors: ["#1e40af", "#38bdf8"],

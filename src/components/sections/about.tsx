@@ -3,9 +3,11 @@ import { FaGithub } from "react-icons/fa6";
 import { LuDownload, LuMail } from "react-icons/lu";
 import { profile } from "@/data/profile";
 import { ui } from "@/data/ui";
+import { getGitHubData } from "@/lib/github";
 import { pick, T } from "@/lib/i18n";
 import type { IconName } from "@/lib/icons";
 import { linkProps } from "@/lib/site";
+import { getStats } from "@/lib/stats";
 import { CountUp } from "../ui/count-up";
 import { ResumeLink } from "../ui/resume-link";
 import { Reveal } from "../ui/reveal";
@@ -14,7 +16,11 @@ import { TechIcon } from "../ui/tech-icon";
 const github = profile.socials.find((s) => s.icon === "github");
 const badgeIcons: IconName[] = ["typescript", "react", "nestjs", "claude"];
 
-export function About() {
+export async function About() {
+  // Số repo lấy thẳng từ GitHub (làm mới khoảng mỗi giờ), lỗi mạng thì dùng bản lưu sẵn
+  const { publicRepos } = await getGitHubData();
+  const stats = getStats(publicRepos);
+
   return (
     <section id="about" className="section-wash relative py-20 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
@@ -38,8 +44,8 @@ export function About() {
 
           <Reveal delay={0.3}>
             <dl className="mt-10 grid grid-cols-3 divide-x divide-border border-y border-border">
-              {profile.stats.map((stat) => (
-                <div key={stat.value + pick(stat.label, "en")} className="flex flex-col-reverse px-3 py-5 first:pl-0 sm:px-6">
+              {stats.map((stat) => (
+                <div key={stat.key} className="flex flex-col-reverse px-3 py-5 first:pl-0 sm:px-6">
                   <dt className="mt-1 text-xs text-muted sm:text-sm">
                     <T v={stat.label} />
                   </dt>

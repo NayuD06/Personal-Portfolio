@@ -2,6 +2,7 @@ import { profile } from "@/data/profile";
 import { ui } from "@/data/ui";
 import { pick, T } from "@/lib/i18n";
 import { icons } from "@/lib/icons";
+import { allTech } from "@/lib/tech";
 import { SectionHeading } from "../ui/section-heading";
 import { SpotlightCard } from "../ui/spotlight-card";
 import { Stagger, StaggerItem } from "../ui/reveal";
@@ -18,7 +19,7 @@ const featured = new Set([0]);
 
 export function Skills() {
   // Nhân đôi danh sách để dải logo chạy liền mạch
-  const marquee = [...profile.techMarquee, ...profile.techMarquee];
+  const marquee = [...allTech, ...allTech];
 
   return (
     <section id="skills" className="relative py-20 sm:py-32">
@@ -77,7 +78,7 @@ export function Skills() {
           {marquee.map((name, i) => (
             <li
               key={`${name}-${i}`}
-              aria-hidden={i >= profile.techMarquee.length}
+              aria-hidden={i >= allTech.length}
               className="flex shrink-0 items-center gap-2.5 rounded-xl border border-border bg-input px-5 py-2.5 text-sm font-medium"
             >
               <TechIcon name={name} brandColor className="size-5" />

@@ -2,6 +2,9 @@ import "server-only";
 import { profile } from "@/data/profile";
 import type { Text } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
+import { getStats } from "@/lib/stats";
+import { allTech, extraTech } from "@/lib/tech";
+import { techLabel } from "@/lib/icons";
 
 // Nội dung trợ lý AI được biết: dựng tự động từ src/data/profile.ts,
 // nên sửa profile.ts là trợ lý tự trả lời theo nội dung mới (không cần sửa file này).
@@ -42,7 +45,7 @@ function knowledge() {
     ...profile.about.map((paragraph) => long(paragraph, "  ")),
     "",
     "## Quick stats",
-    ...profile.stats.map((stat) => `- ${stat.value} ${short(stat.label)}`),
+    ...getStats().map((stat) => `- ${stat.value} ${short(stat.label)}`),
     "",
     "## Education",
   );
@@ -80,9 +83,14 @@ function knowledge() {
 
   push("## Skills");
   for (const skill of profile.skills) {
-    push(`### ${short(skill.name)}`, long(skill.description), `Tools: ${skill.tools.join(", ")}`, "");
+    push(`### ${short(skill.name)}`, long(skill.description), `Tools: ${skill.tools.map(techLabel).join(", ")}`, "");
   }
-  push(`Other tools An uses: ${profile.techMarquee.join(", ")}`, "", "## Services (what An can build for clients)");
+  push(
+    `Other technologies An has used: ${extraTech.map(techLabel).join(", ")}`,
+    `All technologies (${allTech.length}): ${allTech.map(techLabel).join(", ")}`,
+    "",
+    "## Services (what An can build for clients)",
+  );
   for (const service of profile.services) {
     push(`### ${short(service.title)}`, long(service.description), "");
   }
@@ -95,7 +103,7 @@ function knowledge() {
       `Year: ${project.year}`,
       `Categories: ${project.categories.join(", ")}${project.featured ? " (featured)" : ""}`,
       ...(project.context ? [`Context: ${short(project.context)}`] : []),
-      `Tech: ${project.tags.join(", ")}`,
+      `Tech: ${project.tags.map(techLabel).join(", ")}`,
       ...(project.githubUrl ? [`Source code: ${project.githubUrl}`] : []),
       ...(project.liveUrl ? [`Live demo: ${project.liveUrl}`] : []),
       "Summary:",

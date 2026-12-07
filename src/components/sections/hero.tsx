@@ -144,7 +144,7 @@ export function Hero() {
 
           <div className="enter-avatar relative size-[64%] -rotate-3">
             <div aria-hidden="true" className="bg-brand absolute -inset-6 rounded-[3rem] opacity-35 blur-3xl" />
-            {/* nhấp đúp để lật ảnh (easter egg 8-bit), xem avatar-flip.tsx */}
+            {/* nhấp đúp để lật ảnh (easter egg: mặt sau là mã QR MoMo), xem avatar-flip.tsx */}
             <AvatarFlip sizes="(min-width: 640px) 290px, 230px" />
           </div>
 

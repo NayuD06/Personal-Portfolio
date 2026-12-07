@@ -10,6 +10,7 @@ import { profile, type Project } from "@/data/profile";
 import { navLinks, ui } from "@/data/ui";
 import { openAsk, openTerminal } from "@/lib/extras";
 import { pick, T, type Text } from "@/lib/i18n";
+import { techLabel } from "@/lib/icons";
 import { normalize } from "@/lib/normalize";
 import { useOverlay } from "@/lib/overlay";
 import { setLang, useLang } from "@/lib/use-lang";
@@ -202,7 +203,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
       label: project.title,
       icon: <TechIcon name={project.coverIcon} className="size-[18px]" />,
       hint: `${project.categories[0]}, ${project.year}`,
-      keywords: `${project.tags.join(" ")} ${project.categories.join(" ")} ${project.slug}`,
+      keywords: `${project.tags.map(techLabel).join(" ")} ${project.categories.join(" ")} ${project.slug}`,
       run: () => router.push(`/projects/${project.slug}`),
     }));
 

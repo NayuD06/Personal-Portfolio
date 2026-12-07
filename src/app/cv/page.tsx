@@ -10,7 +10,7 @@ import { ResumeLink } from "@/components/ui/resume-link";
 import { profile } from "@/data/profile";
 import { ui } from "@/data/ui";
 import { pick, T, type Text } from "@/lib/i18n";
-import { icons } from "@/lib/icons";
+import { techLabel } from "@/lib/icons";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -143,7 +143,7 @@ export default function CvPage() {
                         <T v={skill.name} />
                       </p>
                       <p className={`text-[8pt] leading-snug ${muted}`}>
-                        {skill.tools.map((tool) => icons[tool].label).join(", ")}
+                        {skill.tools.map(techLabel).join(", ")}
                       </p>
                     </li>
                   ))}
@@ -173,7 +173,7 @@ export default function CvPage() {
                         </p>
                         <p className={`shrink-0 text-[8pt] ${muted}`}>{project.year}</p>
                       </div>
-                      <p className={`text-[8pt] font-semibold ${accent}`}>{project.tags.join(", ")}</p>
+                      <p className={`text-[8pt] font-semibold ${accent}`}>{project.tags.map(techLabel).join(", ")}</p>
                       <p className="mt-[0.8mm]">
                         <T v={project.description} />
                       </p>

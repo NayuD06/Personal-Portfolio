@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile, type Project } from "@/data/profile";
 import { pick } from "@/lib/i18n";
-import { icons } from "@/lib/icons";
+import { icons, techLabel } from "@/lib/icons";
 import { ogFonts, publicImage } from "@/lib/og";
 
 const projects: Project[] = profile.projects;
@@ -87,7 +87,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                   background: "rgba(37,99,235,0.22)",
                 }}
               >
-                {tag}
+                {techLabel(tag)}
               </div>
             ))}
           </div>

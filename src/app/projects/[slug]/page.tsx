@@ -15,7 +15,7 @@ import { TechIcon } from "@/components/ui/tech-icon";
 import { profile, type Project } from "@/data/profile";
 import { ui } from "@/data/ui";
 import { pick, T, type Text } from "@/lib/i18n";
-import { iconForLabel } from "@/lib/icons";
+import { techLabel } from "@/lib/icons";
 
 const projects: Project[] = profile.projects;
 
@@ -194,18 +194,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   <T v={ui.project.stack} />
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => {
-                    const icon = iconForLabel(tag);
-                    return (
-                      <li
-                        key={tag}
-                        className="flex items-center gap-1.5 rounded-lg border border-border bg-input px-2.5 py-1.5 text-xs font-medium"
-                      >
-                        {icon && <TechIcon name={icon} brandColor className="size-3.5" />}
-                        {tag}
-                      </li>
-                    );
-                  })}
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="flex items-center gap-1.5 rounded-lg border border-border bg-input px-2.5 py-1.5 text-xs font-medium"
+                    >
+                      <TechIcon name={tag} brandColor className="size-3.5" />
+                      {techLabel(tag)}
+                    </li>
+                  ))}
                 </ul>
                 <div className="mt-6 border-t border-border pt-6">
                   <ProjectLinks project={project} stacked />

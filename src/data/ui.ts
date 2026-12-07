@@ -30,10 +30,15 @@ export const ui = {
     building: { en: "Currently building", vi: "Đang xây dựng" },
     basedIn: { en: "Based in", vi: "Sống tại" },
     scroll: { en: "Scroll to About", vi: "Cuộn xuống phần Giới thiệu" },
-    // ảnh đại diện lật được (easter egg): nhãn cho trình đọc màn hình, mặt sau là ảnh pixel 8-bit
+    // ảnh đại diện lật được (easter egg): nhãn cho trình đọc màn hình, mặt sau là mã QR MoMo "mời mình ly cà phê"
     photo: { en: "Photo of {name}. Double-click (or press Enter) for a surprise", vi: "Ảnh của {name}. Nhấp đúp (hoặc nhấn Enter) để xem bất ngờ" },
-    pixelAlt: { en: "{name} as 8-bit pixel art", vi: "{name} phiên bản pixel 8-bit" },
-    pixelBadge: { en: "8-BIT MODE", vi: "CHẾ ĐỘ 8-BIT" },
+    qrLabel: {
+      en: "MoMo QR code to buy {name} a coffee, scan with MoMo or any banking app. Double-click (or press Enter) to flip back",
+      vi: "Mã QR MoMo mời {name} ly cà phê, quét bằng MoMo hoặc app ngân hàng bất kỳ. Nhấp đúp (hoặc nhấn Enter) để lật lại",
+    },
+    qrTitle: { en: "BUY ME A COFFEE", vi: "MỜI MÌNH LY CÀ PHÊ" },
+    qrNote: { en: "MoMo or any banking app", vi: "MoMo hoặc app ngân hàng" },
+    qrSave: { en: "Save QR", vi: "Lưu mã QR" },
   },
   about: {
     title: { en: "About me", vi: "Về mình" },
@@ -320,8 +325,8 @@ export const ui = {
       body: { en: "Coding this late? Go drink some water =))", vi: "Code khuya vậy, uống nước đi bạn =))" },
     },
     pixel: {
-      title: { en: "Retro mode", vi: "Hoài cổ 8-bit" },
-      body: { en: "You flipped my photo and found the 8-bit me. Insert coin to continue.", vi: "Lật ảnh ra gặp ngay mình phiên bản 8-bit. Bỏ xu để chơi tiếp nhé." },
+      title: { en: "Coffee break", vi: "Giờ giải lao" },
+      body: { en: "You flipped my photo and found my coffee QR. Insert coin to continue =))", vi: "Lật ảnh ra là gặp mã mời mình ly cà phê. Bỏ xu để chơi tiếp nhé =))" },
     },
     snake: {
       title: { en: "Snake charmer", vi: "Thánh rắn săn mồi" },
