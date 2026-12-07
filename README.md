@@ -224,7 +224,7 @@ src/
 │  ├─ cv/print-button.tsx   nút In trên trang CV
 │  ├─ sections/             hero, about, skills, services, projects, education, journey, github-activity, contact, footer
 │  └─ ui/                   các thành phần nhỏ dùng lại (reveal, thẻ, nút sáng/tối, nút EN/VI, nền hạt hero-particles,
-│                            logo DA logo-mark.tsx: chữ A khoét trong chữ D, icon tab src/app/icon.svg dùng cùng hình...)
+│                            logo DA logo-mark.tsx: chữ D và A dính chung một nét, icon tab src/app/icon.svg dùng cùng hình...)
 ├─ data/
 │  ├─ profile.ts            ★ nội dung về bạn
 │  └─ ui.ts                 ★ chữ trên giao diện
